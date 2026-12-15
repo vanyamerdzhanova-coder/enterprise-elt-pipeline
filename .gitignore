@@ -1,4 +1,56 @@
+
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
+
+# Salesforce authentication
+.sf/
+.sfdx/
+airflow/salesforce-auth-backup/
+airflow/salesforce-sfdx-backup/
+
+# Python
 venv/
-target/
+.venv/
 __pycache__/
+*.pyc
+.pytest_cache/
+
+# Local data and incremental state
+data/
+state/
+
+# dbt generated files
+target/
+dbt_packages/
+logs/
+.user.yml
+
+# Airflow runtime files
+airflow/airflow.db
+airflow/airflow.cfg
+airflow/standalone_admin_password.txt
+airflow/webserver_config.py
+*.pid
+
+# Local database files
+*.sqlite
+*.sqlite3
+*.db
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.log
+
+# Power BI local cache
+.pbi/
+*.pbix
+# Legacy implementations and local experiments
+archive/

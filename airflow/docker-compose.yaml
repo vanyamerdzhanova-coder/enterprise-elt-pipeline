@@ -1,0 +1,39 @@
+services:
+  airflow:
+    build: .
+    image: enterprise-elt-airflow:local
+    container_name: enterprise-elt-airflow
+    command: standalone
+
+    ports:
+      - "8080:8080"
+      - "1717:1717"
+
+    env_file:
+      - ../.env
+
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      DBT_PROFILES_DIR: /opt/airflow/dbt_config
+      SF_DISABLE_TELEMETRY: "true"
+
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./logs:/opt/airflow/logs
+      - ./plugins:/opt/airflow/plugins
+      - ./dbt_config:/opt/airflow/dbt_config:ro
+      - ../:/opt/project
+
+      # Persistent Salesforce authentication
+      - salesforce_auth:/home/airflow/.sf
+      - salesforce_sfdx:/home/airflow/.sfdx
+
+    restart: unless-stopped
+
+volumes:
+  salesforce_auth:
+    name: enterprise-elt-pipeline_salesforce_auth
+
+  salesforce_sfdx:
+    name: enterprise-elt-pipeline_salesforce_sfdx
+

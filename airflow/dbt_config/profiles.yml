@@ -1,0 +1,35 @@
+
+salesforce_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: ACCOUNTADMIN
+      database: ENTERPRISE_ELT
+      warehouse: ELT_WH
+      schema: STAGING
+      threads: 1
+postgres_elt:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      port: 5432
+      user: elt_user
+      password: "{{ env_var('POSTGRES_PASSWORD') }}"
+      dbname: enterprise_elt
+      schema: staging
+      threads: 1
+    docker:
+      type: postgres
+      host: host.docker.internal
+      port: 5432
+      user: elt_user
+      password: "{{ env_var('POSTGRES_PASSWORD') }}"
+      dbname: enterprise_elt
+      schema: staging
+      threads: 1

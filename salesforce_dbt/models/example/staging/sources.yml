@@ -1,0 +1,21 @@
+
+version: 2
+
+sources:
+  - name: salesforce
+    database: enterprise_elt
+    schema: raw
+    tables:
+      - name: account
+        identifier: account
+
+      - name: opportunity
+        identifier: opportunity
+
+      - name: contact
+        identifier: contact
+
+      - name: lead
+        identifier: lead
+
+

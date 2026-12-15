@@ -1,0 +1,85 @@
+
+version: 2
+
+models:
+  - name: dim_account
+    description: "Information about Salesforce accounts"
+    columns:
+      - name: account_id
+        description: "Unique Salesforce Account ID"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: account_name
+        data_tests:
+          - not_null
+
+  - name: fct_opportunity
+    description: "Salesforce opportunities linked to accounts"
+    columns:
+      - name: opportunity_id
+        description: "Unique Salesforce Opportunity ID"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: account_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_account')
+                field: account_id
+              config:
+                severity: warn
+
+  - name: dim_contact
+    description: "Salesforce contacts linked to accounts"
+    columns:
+      - name: contact_id
+        description: "Unique Salesforce Contact ID"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: last_name
+        data_tests:
+          - not_null
+
+      - name: account_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_account')
+                field: account_id
+              config:
+                severity: warn
+
+  - name: fct_lead
+    description: "Salesforce leads and conversion metrics"
+    columns:
+      - name: lead_id
+        description: "Unique Salesforce Lead ID"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: company_name
+        data_tests:
+          - not_null
+
+      - name: lead_status
+        data_tests:
+          - not_null
+
+      - name: is_converted
+        data_tests:
+          - not_null
+
+      - name: converted_lead_count
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false
